@@ -143,4 +143,14 @@ class GumballMachineTest {
         assertEquals(2, machine.getGumballs());
         assertEquals(0, machine.getDispensed());
     }
+
+    @Test
+    void dispensingLastGumballConsumesCoin() {
+        var machine = new GumballMachine(1);
+        assertTrue(machine.insertCoin());
+        assertTrue(machine.turnCrank());
+
+        assertEquals(SOLD_OUT, machine.getState());
+        assertFalse(machine.hasCoin(), "SOLD_OUT must not retain the consumed coin");
+    }
 }
